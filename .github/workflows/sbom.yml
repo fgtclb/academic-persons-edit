@@ -32,6 +32,9 @@ jobs:
     with:
       dry_run: false
       target_ref: ${{ inputs.target_ref || '' }}
+      # Version branches maintained besides the default branch (README support table). They
+      # carry no sbom.yml, so the weekly and manual runs build them and their newest release.
+      maintained_branches: "2"
     secrets:
       DTRACK_API_KEY: ${{ secrets.DTRACK_API_KEY }}
       DTRACK_API_URL: ${{ secrets.DTRACK_API_URL }}
